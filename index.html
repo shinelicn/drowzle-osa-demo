@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Snore Rhythm Lab | OSA Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div>
+  <div class="ambient ambient-b"></div>
+
+  <main class="app-shell">
+    <section class="hero card">
+      <div class="hero-copy">
+        <p class="eyebrow">OSA Screening Demo</p>
+        <h1>把整夜鼾声录音，整理成一份可读的晨间风险报告。</h1>
+        <p class="hero-text">
+          这个 Demo 模拟一条核心产品路径：夜间持续录音，识别鼾声节律与静默中断，把每小时疑似呼吸中断次数和夜间节律可视化给用户。
+        </p>
+        <div class="hero-tags">
+          <span>录音导入</span>
+          <span>每小时中断统计</span>
+          <span>鼾声节律时间轴</span>
+          <span>晨间风险摘要</span>
+        </div>
+      </div>
+      <div class="hero-aside">
+        <div class="mini-stat">
+          <span class="mini-label">输出结构</span>
+          <strong>4 张核心卡片</strong>
+        </div>
+        <div class="mini-stat">
+          <span class="mini-label">筛查逻辑</span>
+          <strong>鼾声簇 + 静默间隔</strong>
+        </div>
+        <div class="mini-stat">
+          <span class="mini-label">定位</span>
+          <strong>家庭 OSA 初筛</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <aside class="control-panel card">
+        <div class="section-heading">
+          <p class="eyebrow">输入</p>
+          <h2>选择一晚录音</h2>
+        </div>
+
+        <div class="control-stack">
+          <div class="input-block">
+            <label class="block-label" for="audio-file">上传夜间录音</label>
+            <label class="upload-box" for="audio-file">
+              <input id="audio-file" type="file" accept="audio/*">
+              <span class="upload-title">拖入或选择音频文件</span>
+              <span class="upload-desc">支持浏览器可解码的 `wav / mp3 / m4a / webm` 等格式</span>
+            </label>
+            <p id="selected-file" class="helper-text">当前未选择文件，将使用内置样本展示报告。</p>
+          </div>
+
+          <div class="input-block">
+            <span class="block-label">快速演示样本</span>
+            <div class="sample-grid">
+              <button class="sample-button active" data-sample="balanced" type="button">平稳夜晚</button>
+              <button class="sample-button" data-sample="elevated" type="button">高风险夜晚</button>
+              <button class="sample-button" data-sample="fragmented" type="button">碎片化夜晚</button>
+            </div>
+          </div>
+
+          <div class="time-grid">
+            <label class="time-field">
+              <span class="block-label">入睡时间</span>
+              <input id="sleep-start" type="time" value="22:40">
+            </label>
+            <label class="time-field">
+              <span class="block-label">起床时间</span>
+              <input id="sleep-end" type="time" value="06:30">
+            </label>
+          </div>
+
+          <button id="analyze-button" class="primary-button" type="button">生成晨间报告</button>
+          <p class="helper-text">
+            Demo 中的“疑似中断次数”是基于鼾声活动后的静默间隔做的代理指标，不等同于临床 AHI。
+          </p>
+        </div>
+
+        <div class="control-footer">
+          <div class="status-chip" id="analysis-status">状态：已载入样本</div>
+          <div class="progress-rail">
+            <span id="progress-fill"></span>
+          </div>
+        </div>
+      </aside>
+
+      <section class="report-panel">
+        <div class="summary-grid" id="summary-grid"></div>
+
+        <div class="report-grid">
+          <article class="card report-card">
+            <div class="section-heading compact">
+              <p class="eyebrow">每小时疑似中断</p>
+              <h2>Hour-by-hour</h2>
+            </div>
+            <div id="hourly-chart" class="hourly-chart"></div>
+          </article>
+
+          <article class="card report-card">
+            <div class="section-heading compact">
+              <p class="eyebrow">鼾声节律</p>
+              <h2>Night Rhythm</h2>
+            </div>
+            <div id="rhythm-grid" class="rhythm-grid"></div>
+          </article>
+        </div>
+
+        <div class="report-grid secondary">
+          <article class="card report-card">
+            <div class="section-heading compact">
+              <p class="eyebrow">晨报结论</p>
+              <h2>Morning Brief</h2>
+            </div>
+            <div id="brief-list" class="brief-list"></div>
+          </article>
+
+          <article class="card report-card">
+            <div class="section-heading compact">
+              <p class="eyebrow">产品备注</p>
+              <h2>Demo Scope</h2>
+            </div>
+            <ul class="scope-list">
+              <li>适合拿去演示产品方向、信息架构和报告视觉，不代表医学结论。</li>
+              <li>上传音频时，浏览器会做一次本地离线分析，不会把录音上传到远端。</li>
+              <li>真正做成 App 时，建议加入整夜录音守护、设备校准、体位与血氧等多模态信号。</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
